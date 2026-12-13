@@ -13,12 +13,98 @@
       content="Встряхни снежный шар и открой своё новогоднее пожелание."
     />
     <link rel="icon" href="/star.svg" />
-    <link rel="preload" as="image" href="/globe.webp" fetchpriority="high" />
     <link rel="stylesheet" href="/src/style.css" />
   </head>
   <body>
-    <main data-testid="wish-globe" data-phase="idle" data-snow="falling">
-      <div class="forest" aria-hidden="true"></div>
+    <div class="loader">
+      <svg
+        class="miniature"
+        viewBox="0 0 200 180"
+        aria-hidden="true"
+        fill="none"
+        stroke="currentColor"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <defs>
+          <clipPath id="glass-edge">
+            <circle cx="100" cy="77" r="63" />
+          </clipPath>
+          <path
+            id="sparkle"
+            d="M0-10Q1-1 7 0Q1 1 0 10Q-1 1-7 0Q-1-1 0-10"
+            fill="currentColor"
+            stroke="none"
+          />
+          <g id="flakes" fill="#fff9e9" stroke="none">
+            <circle cx="49" cy="6" r="1.7" />
+            <circle cx="56" cy="24" r="1" />
+            <circle cx="69" cy="10" r="1.2" />
+            <circle cx="78" cy="30" r="1.6" />
+            <circle cx="97" cy="16" r="1" />
+            <circle cx="116" cy="5" r="1.5" />
+            <circle cx="131" cy="23" r="1.3" />
+            <circle cx="145" cy="12" r="1" />
+            <circle cx="154" cy="32" r="1.4" />
+          </g>
+        </defs>
+        <g clip-path="url(#glass-edge)">
+          <g class="flurries">
+            <use href="#flakes" y="-36" />
+            <use href="#flakes" />
+            <use href="#flakes" y="36" />
+            <use href="#flakes" y="72" />
+            <use href="#flakes" y="108" />
+          </g>
+          <path d="M30 113Q72 94 108 112T170 107V145H30Z" fill="#175443" />
+          <path
+            d="M62 104V83L79 68L96 83V108M56 87L79 65L101 86M85 70V63H91V76"
+            fill="#123f34"
+            stroke-width="1.8"
+          />
+          <path
+            class="windows"
+            d="M70 85h6v7h-6zM82 85h6v7h-6z"
+            fill="#ffdf8d"
+          />
+          <path
+            d="M115 114V105M115 53L102 77L109 75L96 94L105 91L91 108Q115 101 139 108L125 91L134 94L121 75L128 77Z"
+            fill="#114737"
+            stroke-width="1.8"
+          />
+          <use href="#sparkle" x="115" y="48" />
+          <path d="M46 123Q89 122 115 112T165 115V145H46Z" fill="#2a6351" />
+        </g>
+        <circle cx="100" cy="77" r="64" stroke-width="2" />
+        <path
+          d="M47 67A54 54 0 0 1 82 26M153 88L152 92"
+          stroke-width="3"
+          opacity=".55"
+        />
+        <path
+          d="M61 132Q100 137 139 132L144 143Q100 149 56 143Z"
+          fill="#0b332a"
+          stroke-width="2"
+        />
+        <path
+          d="M55 148Q100 154 145 148L150 156Q100 163 50 156Z"
+          fill="#0b332a"
+          stroke-width="2"
+        />
+        <use href="#sparkle" x="24" y="47" />
+        <use href="#sparkle" x="178" y="92" />
+        <use href="#sparkle" transform="translate(158 19) scale(.65)" />
+      </svg>
+      <p role="status">Зажигаем огоньки…</p>
+      <button type="button" hidden>Попробовать снова</button>
+    </div>
+    <main
+      data-testid="wish-globe"
+      data-phase="loading"
+      data-snow="falling"
+      inert
+    >
+      <img class="forest" src="/evergreen.webp" alt="" fetchpriority="high" />
       <button
         class="sound"
         type="button"
@@ -57,11 +143,13 @@
           <button
             type="button"
             class="glass"
+            disabled
             aria-label="Встряхнуть снежный шар"
             aria-describedby="hint"
           >
             <img
               src="/globe.webp"
+              fetchpriority="high"
               draggable="false"
               alt="Заснеженная улочка с ёлкой, тёплыми окнами и фонарями в стеклянном шаре"
             />

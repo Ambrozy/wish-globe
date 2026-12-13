@@ -14,4 +14,3 @@ mountWishGlobe(root, {
     return value;
   },
 });
-root.dataset.mounted = "true";

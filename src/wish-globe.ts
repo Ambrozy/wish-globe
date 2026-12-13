@@ -9,7 +9,49 @@ export interface WishGlobeOptions {
 const clamp = (value: number, min: number, max: number) =>
   Math.max(min, Math.min(value, max));
 
-export function mountWishGlobe(
+export function mountWishGlobe(root: HTMLElement, options: WishGlobeOptions) {
+  const loader = document.querySelector<HTMLElement>(".loader")!;
+  const message = loader.querySelector("p")!;
+  const retry = loader.querySelector("button")!;
+  const loadingText = message.textContent;
+  const images = Array.from(root.querySelectorAll("img"));
+
+  async function load() {
+    message.textContent = loadingText;
+    retry.hidden = true;
+    try {
+      await Promise.all(images.map((image) => image.decode()));
+    } catch {
+      message.textContent = "Не удалось загрузить шар";
+      retry.hidden = false;
+      return;
+    }
+
+    root.dataset.phase = "idle";
+    if (
+      performance.now() > 180 &&
+      !matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      await loader.animate([{ opacity: 1 }, { opacity: 0 }], 280).finished;
+    }
+    loader.remove();
+    root.inert = false;
+    root.querySelector<HTMLButtonElement>(".glass")!.disabled = false;
+    startGlobe(root, options);
+  }
+
+  retry.addEventListener("click", () => {
+    for (const image of images) {
+      if (image.complete && !image.naturalWidth) {
+        image.setAttribute("src", image.src);
+      }
+    }
+    void load();
+  });
+  void load();
+}
+
+function startGlobe(
   root: HTMLElement,
   { wishes, random = Math.random }: WishGlobeOptions,
 ) {

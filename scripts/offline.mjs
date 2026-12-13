@@ -27,7 +27,6 @@ const licenses = ["Cormorant-Garamond", "Onest"]
   .map((name) => readFileSync("dist/" + name + "-LICENSE.txt", "utf8"))
   .join("\n");
 const html = readFileSync("dist/index.html", "utf8")
-  .replace(/<link rel="preload"[^>]*>/, "")
   .replace(/<link rel="stylesheet"[^>]*href="([^"]+)"[^>]*>/, inlineStyle)
   .replace(/<script [^>]*src="([^"]+)"[^>]*><\/script>/, (_, path) => {
     const script = readFileSync("dist" + path, "utf8");
@@ -38,7 +37,7 @@ const html = readFileSync("dist/index.html", "utf8")
     );
   })
   .replace(
-    /"(\/(?:globe\.webp|star\.svg))"/g,
+    /"(\/(?:globe\.webp|evergreen\.webp|star\.svg))"/g,
     (_, path) => '"' + embedded(path) + '"',
   )
   .replace("</html>", () => "<!--\n" + licenses + "\n-->\n</html>");

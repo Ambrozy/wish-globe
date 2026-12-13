@@ -106,6 +106,75 @@ afterAll(async () => {
 const desktop = { width: 1366, height: 768 };
 const phone = { width: 390, height: 844 };
 
+it.each(["globe.webp", "evergreen.webp"])(
+  "ждёт %s перед первым захватом шара",
+  async (file) => {
+    if (!browser) throw new Error("Chromium не запущен");
+    const page = await browser.newPage({ viewport: phone, hasTouch: true });
+    let release!: () => void;
+    const gate = new Promise<void>((resolve) => {
+      release = resolve;
+    });
+    try {
+      await page.route("**/" + file, async (route) => {
+        await gate;
+        await route.continue();
+      });
+      await page.goto(new URL("/", fixtureUrl).href, {
+        waitUntil: "domcontentloaded",
+      });
+      const loader = page.getByRole("status");
+      const globe = page.locator(".glass");
+      expect(await loader.isVisible()).toBe(true);
+      expect(await globe.isEnabled()).toBe(false);
+      await page.touchscreen.tap(195, 420);
+      await page.keyboard.press("Enter");
+      expect(await page.locator("main").getAttribute("data-phase")).toBe(
+        "loading",
+      );
+      release();
+      await loader.waitFor({ state: "hidden", timeout: 3000 });
+      expect(await globe.isEnabled()).toBe(true);
+      expect(
+        await page
+          .locator("main img")
+          .evaluateAll((images) =>
+            images.every(
+              (img) => img instanceof HTMLImageElement && img.naturalWidth > 0,
+            ),
+          ),
+      ).toBe(true);
+      await globe.press("Enter");
+      await page.getByTestId("wish").waitFor({ timeout: 2000 });
+    } finally {
+      release();
+      await page.close();
+    }
+  },
+);
+
+it("после ошибки загрузки позволяет повторить попытку", async () => {
+  if (!browser) throw new Error("Chromium не запущен");
+  const page = await browser.newPage({ reducedMotion: "reduce" });
+  try {
+    await page.route("**/globe.webp", (route) => route.abort(), { times: 1 });
+    await page.goto(new URL("/", fixtureUrl).href);
+    const retry = page.getByRole("button", { name: "Попробовать снова" });
+    await retry.waitFor({ timeout: 2000 });
+    expect(await page.locator(".glass").isEnabled()).toBe(false);
+    await retry.click();
+    await page.locator('main[data-phase="idle"]').waitFor({ timeout: 3000 });
+    expect(await page.locator(".glass").isEnabled()).toBe(true);
+    expect(
+      await page
+        .locator(".glass img")
+        .evaluate((image: HTMLImageElement) => image.naturalWidth),
+    ).toBeGreaterThan(0);
+  } finally {
+    await page.close();
+  }
+});
+
 it("содержит 1 000 разных пожеланий", () => {
   expect(catalog).toHaveLength(1000);
   expect(new Set(catalog.map((text) => text.trim())).size).toBe(1000);
