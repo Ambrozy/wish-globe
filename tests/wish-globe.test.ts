@@ -204,13 +204,18 @@ it("после ошибки загрузки позволяет повторит
   if (!browser) throw new Error("Chromium не запущен");
   const page = await browser.newPage({ reducedMotion: "reduce" });
   try {
-    await page.route("**/globe.webp", (route) => route.abort(), { times: 1 });
+    let attempts = 0;
+    await page.route("**/globe.webp", (route) => {
+      attempts++;
+      return attempts === 1 ? route.abort() : route.continue();
+    });
     await page.goto(new URL("/", fixtureUrl).href);
     const retry = page.getByRole("button", { name: "Попробовать снова" });
     await retry.waitFor({ timeout: 2000 });
     expect(await page.locator(".glass").isEnabled()).toBe(false);
     await retry.click();
     await page.locator('main[data-phase="idle"]').waitFor({ timeout: 3000 });
+    expect(attempts).toBe(2);
     expect(await page.locator(".glass").isEnabled()).toBe(true);
     expect(
       await page
