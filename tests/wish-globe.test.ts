@@ -256,6 +256,12 @@ it("помещает сцену в окно и позволяет открыть
     const wish = page.getByTestId("wish");
     await wish.waitFor();
     expect(catalog).toContain(await wish.textContent());
+    expect(
+      await wish.evaluate((node) => ({
+        focused: node === document.activeElement,
+        outline: getComputedStyle(node).outlineStyle,
+      })),
+    ).toEqual({ focused: true, outline: "none" });
     for (const [width, height] of [
       [320, 568],
       [390, 844],

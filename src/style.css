@@ -274,13 +274,9 @@ main[data-phase="fireworks"] .glass {
   }
 }
 .glass:focus-visible,
-.sound:focus-visible,
-.wish:focus-visible {
+.sound:focus-visible {
   outline: 2px solid var(--gold);
   outline-offset: 5px;
-}
-.wish:focus-visible {
-  outline-offset: calc(var(--size) * 0.04);
 }
 .snow {
   position: absolute;
@@ -366,6 +362,7 @@ main[data-phase="revealing"] .mist {
   animation: bloom 0.48s ease-out both;
 }
 .wish {
+  outline: none;
   width: 75%;
   padding: 6% 0;
   font:
@@ -385,6 +382,13 @@ main[data-phase="revealing"] .mist {
   font:
     400 0.65em/1.6 Georgia,
     serif;
+}
+.wish:focus-visible::before,
+.wish:focus-visible::after {
+  color: #79501c;
+  text-shadow:
+    -1.3em 0 #a97530,
+    1.3em 0 #a97530;
 }
 main[data-phase="closing"] :is(.wish, .mist) {
   animation: close 0.3s ease-in both;
