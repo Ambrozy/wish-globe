@@ -106,6 +106,54 @@ afterAll(async () => {
 const desktop = { width: 1366, height: 768 };
 const phone = { width: 390, height: 844 };
 
+it("по умолчанию молчит, а после включения играет дольше приветственного звона", async () => {
+  if (!browser) throw new Error("Chromium не запущен");
+  const page = await browser.newPage();
+  try {
+    await page.addInitScript(() => {
+      const contexts: AudioContext[] = [];
+      const meters: AnalyserNode[] = [];
+      const connect = AudioNode.prototype.connect;
+      AudioNode.prototype.connect = new Proxy(connect, {
+        apply(target, source, args) {
+          const ctx = source.context;
+          if (ctx instanceof AudioContext && args[0] === ctx.destination) {
+            const meter = ctx.createAnalyser();
+            source.connect(meter);
+            contexts.push(ctx);
+            meters.push(meter);
+          }
+          return Reflect.apply(target, source, args);
+        },
+      });
+      Object.assign(window, {
+        audible: () =>
+          meters.some((meter, i) => {
+            if (contexts[i].state !== "running") return false;
+            const samples = new Float32Array(meter.fftSize);
+            meter.getFloatTimeDomainData(samples);
+            return samples.some((value) => Math.abs(value) > 0.001);
+          }),
+      });
+    });
+    await page.goto(new URL("/", fixtureUrl).href);
+    const sound = page.locator(".sound");
+    await page.locator("main[data-mounted]").waitFor();
+    const audible = () => page.evaluate<boolean>("window.audible()");
+    expect(await sound.getAttribute("aria-pressed")).toBe("false");
+    expect(await audible()).toBe(false);
+    await sound.click();
+    await expect.poll(audible).toBe(true);
+    await page.waitForTimeout(2000);
+    await expect.poll(audible, { timeout: 1300 }).toBe(true);
+    await sound.click();
+    await expect.poll(audible).toBe(false);
+    expect(await sound.getAttribute("aria-pressed")).toBe("false");
+  } finally {
+    await page.close();
+  }
+}, 10000);
+
 it.each(["globe.webp", "evergreen.webp"])(
   "ждёт %s перед первым захватом шара",
   async (file) => {
