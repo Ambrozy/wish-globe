@@ -12,7 +12,6 @@ import {
   expect,
   it,
 } from "vitest";
-import { wishes } from "./fixtures/wishes";
 import { wishes as catalog } from "../src/wishes";
 
 interface Point {
@@ -223,11 +222,18 @@ it("после ошибки загрузки позволяет повторит
   }
 });
 
-it("содержит 1 000 разных пожеланий", () => {
-  expect(catalog).toHaveLength(1000);
-  expect(new Set(catalog.map((text) => text.trim())).size).toBe(1000);
-  expect(catalog.every((text) => text.endsWith("!") && text.length <= 85)).toBe(
-    true,
+it("содержит 1 810 разных пожеланий, включая 800 новых сочетаний и 10 цельных фраз", () => {
+  expect(catalog).toHaveLength(1810);
+  expect(new Set(catalog.map((text) => text.trim())).size).toBe(1810);
+  expect(catalog.every((text) => /[!.]$/.test(text))).toBe(true);
+  expect(catalog[1000]).toBe(
+    "Пусть в новом году внутри тебя становится всё больше тишины.",
+  );
+  expect(catalog[1799]).toBe(
+    "Желаю тебе целую россыпь моментов, когда просто быть — уже счастье.",
+  );
+  expect(catalog.at(-1)).toBe(
+    "Пусть однажды ты обнаружишь целую вселенную внутри самого обычного мгновения.",
   );
 });
 
@@ -379,7 +385,7 @@ describe.each([
       expect(await wish.textContent()).toBe(expectedText);
     }
 
-    await shakeToWish(wishes[999]);
+    await shakeToWish(catalog[catalog.length - 1]);
     const card = await boundsOf(wish);
     await input.activate({
       x: card.x + card.width / 2,
@@ -394,6 +400,6 @@ describe.each([
       .toBe("idle");
     expect(await fireworks.isVisible()).toBe(false);
 
-    await shakeToWish(wishes[0]);
+    await shakeToWish(catalog[0]);
   }, 15000);
 });

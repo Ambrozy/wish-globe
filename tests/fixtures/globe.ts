@@ -1,10 +1,10 @@
 import { mountWishGlobe } from "../../src/wish-globe";
-import { wishes } from "./wishes";
+import { wishes } from "../../src/wishes";
 
 const root = document.querySelector<HTMLElement>('[data-testid="wish-globe"]');
 if (!root) throw new Error("Не найдена разметка тестовой сцены");
 
-const randomValues = [0.9995, 0.0005];
+const randomValues = [1 - Number.EPSILON, 0];
 let draw = 0;
 mountWishGlobe(root, {
   wishes,
