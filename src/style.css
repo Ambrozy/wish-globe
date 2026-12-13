@@ -1,0 +1,455 @@
+@import "@fontsource/cormorant-garamond/cyrillic-600.css";
+@import "@fontsource/cormorant-garamond/latin-600.css";
+@import "@fontsource/onest/cyrillic-400.css";
+@import "@fontsource/onest/latin-400.css";
+
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #061e18;
+  color: #fff6df;
+  font-family: Onest, sans-serif;
+}
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  background: none;
+  padding: 0;
+  border: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+[hidden] {
+  display: none !important;
+}
+main {
+  --gold: #edcb88;
+  --size: min(50dvh, 79vw, 680px);
+  height: 100dvh;
+  width: 100%;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+  -webkit-user-select: none;
+  padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
+}
+.forest {
+  position: absolute;
+  inset: 0;
+  background: url(/evergreen.webp) center / 100% 100% no-repeat;
+  z-index: -2;
+}
+main::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    0deg,
+    #00110e66,
+    transparent 25%,
+    transparent 72%,
+    #00140e26
+  );
+  z-index: -1;
+}
+header {
+  text-align: center;
+  pointer-events: none;
+  text-shadow: 0 3px 18px #02191588;
+}
+.ornament {
+  height: min(4.8dvh, 8vw);
+  color: var(--gold);
+  margin-bottom: 0.9dvh;
+}
+.ornament svg {
+  height: 100%;
+  fill: currentColor;
+  filter: drop-shadow(0 0 9px #f4b34755);
+}
+h1 {
+  font:
+    600 min(10.8dvh, 14.2vw, 8.75rem)/1.03 "Cormorant Garamond",
+    Georgia,
+    serif;
+  letter-spacing: -0.035em;
+  margin: 0;
+  position: relative;
+}
+h1::after,
+h1::before {
+  content: "";
+  position: absolute;
+  top: 38%;
+  width: 0.22em;
+  height: 0.34em;
+  background: linear-gradient(#fff4c3, #e4af61);
+  clip-path: polygon(
+    50% 0,
+    60% 36%,
+    69% 44%,
+    100% 50%,
+    69% 56%,
+    60% 64%,
+    50% 100%,
+    40% 64%,
+    31% 56%,
+    0 50%,
+    31% 44%,
+    40% 36%
+  );
+}
+h1::before {
+  left: -0.52em;
+}
+h1::after {
+  right: -0.52em;
+}
+#hint {
+  margin: 1.25dvh 0 0;
+  line-height: 1.35;
+  font-size: clamp(1rem, min(2.55dvh, 4.6vw), 1.65rem);
+  color: #f5efdf;
+  letter-spacing: 0.012em;
+}
+.sound {
+  position: absolute;
+  top: max(env(safe-area-inset-top), 3.8dvh);
+  right: max(env(safe-area-inset-right), 3vw);
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #041c16a1;
+  color: #ffdfaa;
+  border: 1px solid #f1d59b80;
+  z-index: 3;
+  transition: background 0.2s;
+}
+.sound:hover {
+  background: #284537;
+}
+.sound svg,
+.gesture svg {
+  width: 50%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.55;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.sound[aria-pressed="true"] .mute,
+.sound[aria-pressed="false"] .waves {
+  display: none;
+}
+.stage {
+  width: var(--size);
+  aspect-ratio: 1122/1394;
+  position: relative;
+  margin-top: 3.25dvh;
+  flex: none;
+}
+.aura {
+  position: absolute;
+  inset: -15% -26% -4%;
+  background: radial-gradient(ellipse, #96c3a236, transparent 70%);
+  pointer-events: none;
+}
+.stage::before,
+.globe::before {
+  content: "";
+  position: absolute;
+  bottom: -3%;
+  left: -5%;
+  width: 110%;
+  height: 11%;
+  background: radial-gradient(ellipse, #000b 0%, #0005 40%, transparent 70%);
+  pointer-events: none;
+}
+.globe {
+  position: absolute;
+  inset: 0;
+  touch-action: none;
+  will-change: transform;
+}
+.glass {
+  position: absolute;
+  inset: 0;
+  cursor: grab;
+  touch-action: none;
+  border-radius: 50% 50% 25% 25%;
+  -webkit-touch-callout: none;
+}
+.glass img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.glass {
+  width: 100%;
+  height: 100%;
+  transition: opacity 0.6s;
+}
+main[data-phase="closing"] .glass {
+  opacity: 0.44;
+  transition-duration: 0.3s;
+}
+main[data-phase="fireworks"] .glass {
+  animation: relight 1.65s ease-out;
+}
+@keyframes relight {
+  0%,
+  28% {
+    opacity: 0.44;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+.glass:focus-visible,
+.sound:focus-visible,
+.wish:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 5px;
+}
+.wish:focus-visible {
+  outline-offset: calc(var(--size) * 0.04);
+}
+.snow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  aspect-ratio: 1;
+  pointer-events: none;
+}
+.gesture {
+  margin-top: 2.5dvh;
+  color: #f2d39c;
+  height: min(5dvh, 11vw, 56px);
+  transition: opacity 0.25s;
+  pointer-events: none;
+}
+.gesture svg {
+  width: auto;
+  height: 100%;
+  stroke-width: 1.8;
+}
+.trail {
+  opacity: 0.82;
+}
+.hand {
+  animation: swipe 3.8s ease-in-out infinite;
+  transform-origin: 50% 95%;
+}
+@keyframes swipe {
+  0%,
+  40%,
+  100% {
+    transform: none;
+  }
+  10%,
+  30% {
+    transform: translateX(-5px) rotate(-7deg);
+  }
+  20% {
+    transform: translateX(5px) rotate(7deg);
+  }
+}
+main:not([data-phase="idle"]) .gesture {
+  opacity: 0;
+}
+main[data-phase="grabbed"] .glass {
+  cursor: grabbing;
+}
+.mist,
+.wish {
+  position: absolute;
+  left: 50%;
+  top: 40%;
+  translate: -50% -50%;
+  border-radius: 50%;
+}
+.mist {
+  width: 55%;
+  height: 38%;
+  background: radial-gradient(
+    ellipse,
+    #fff9edbb 0%,
+    #fff7df66 35%,
+    transparent 70%
+  );
+  pointer-events: none;
+  animation: appear 0.35s ease-out;
+}
+main:is([data-phase="revealing"], [data-phase="wish"], [data-phase="closing"])
+  .mist {
+  width: 120%;
+  height: 78%;
+  background: radial-gradient(
+    ellipse,
+    #fffbee 0 36%,
+    #fff7e2fa 44%,
+    #fff7e2cf 51%,
+    #fff5db55 59%,
+    transparent 69%
+  );
+}
+main[data-phase="revealing"] .mist {
+  animation: bloom 0.48s ease-out both;
+}
+.wish {
+  width: 75%;
+  padding: 6% 0;
+  font:
+    600 clamp(1.14rem, calc(var(--size) * 0.069), 2.8rem)/1.07
+      "Cormorant Garamond",
+    Georgia,
+    serif;
+  color: #133d34;
+  text-wrap: balance;
+  animation: appear 0.36s ease-out;
+}
+.wish::before,
+.wish::after {
+  content: "✦";
+  display: block;
+  color: #a97530;
+  font:
+    400 0.65em/1.6 Georgia,
+    serif;
+}
+main[data-phase="closing"] :is(.wish, .mist) {
+  animation: close 0.3s ease-in both;
+}
+.fireworks {
+  position: absolute;
+  pointer-events: none;
+  top: 40%;
+  left: 50%;
+  translate: -50% -50%;
+  width: min(145vw, 123dvh);
+  aspect-ratio: 1;
+}
+h1 {
+  width: fit-content;
+  margin-inline: auto;
+}
+@media (max-width: 360px) {
+  #hint {
+    font-size: 4.6vw;
+  }
+  .sound {
+    width: 38px;
+    height: 38px;
+  }
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+    scale: 0.9;
+  }
+}
+@keyframes bloom {
+  from {
+    scale: 0.35;
+    opacity: 0.4;
+  }
+}
+@keyframes close {
+  to {
+    scale: 0.02;
+    opacity: 0.3;
+  }
+}
+@media (max-aspect-ratio: 4/5) {
+  .forest {
+    width: 100dvh;
+    height: 100vw;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%) rotate(90deg);
+    background-size: 100% 100%;
+  }
+  main {
+    --size: min(49dvh, 82vw);
+  }
+  .stage {
+    margin-top: 5.5dvh;
+  }
+  .gesture {
+    margin-top: 4dvh;
+  }
+  .ornament {
+    margin-bottom: 1.8dvh;
+  }
+  .sound {
+    right: 5vw;
+    top: max(2.6dvh, env(safe-area-inset-top));
+    width: 42px;
+    height: 42px;
+  }
+}
+@media (max-aspect-ratio: 4/5) and (min-aspect-ratio: 11/20) {
+  main {
+    --size: 46dvh;
+  }
+  .stage {
+    margin-top: 3dvh;
+  }
+  .gesture {
+    margin-top: 2dvh;
+  }
+}
+@media (max-height: 530px) and (min-aspect-ratio: 6/5) {
+  main {
+    flex-direction: row;
+    gap: 5vw;
+    --size: min(62dvh, 40vw);
+  }
+  .stage {
+    margin: 0;
+  }
+  header {
+    width: 43vw;
+    transform: translateY(-6dvh);
+  }
+  h1 {
+    font-size: min(7.2vw, 13dvh);
+  }
+  #hint {
+    font-size: min(2.55vw, 5dvh);
+  }
+  .gesture {
+    position: absolute;
+    left: calc(50% - var(--size) / 2 - 2.5vw);
+    top: 62%;
+    translate: -50%;
+    height: 9dvh;
+  }
+  .wish {
+    font-size: min(4.8dvh, 3.2vw);
+  }
+  .sound {
+    width: 36px;
+    height: 36px;
+    right: 2vw;
+    top: 2vw;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hand,
+  .mist,
+  .wish {
+    animation: none !important;
+  }
+}

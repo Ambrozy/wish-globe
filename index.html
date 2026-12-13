@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#06241d" />
+    <title>Шар желаний</title>
+    <meta
+      name="description"
+      content="Встряхни снежный шар и открой своё новогоднее пожелание."
+    />
+    <link rel="icon" href="/star.svg" />
+    <link rel="preload" as="image" href="/globe.webp" fetchpriority="high" />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <main data-testid="wish-globe" data-phase="idle" data-snow="falling">
+      <div class="forest" aria-hidden="true"></div>
+      <button
+        class="sound"
+        type="button"
+        aria-label="Звуки"
+        aria-pressed="false"
+        title="Включить звуки"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M11 4.5 5.8 9H3v6h2.8l5.2 4.5z" />
+          <path class="mute" d="m16 10 5 5m0-5-5 5" />
+          <path class="waves" d="M15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14" />
+        </svg>
+      </button>
+      <header>
+        <div class="ornament" aria-hidden="true">
+          <svg viewBox="0 0 220 40">
+            <path
+              d="M1 20Q62 18.8 80 20Q62 21.2 1 20M219 20Q158 18.8 140 20Q158 21.2 219 20"
+            />
+            <path
+              d="M110 0Q112 18 124 20Q112 22 110 40Q108 22 96 20Q108 18 110 0M88 16l2.5 4-2.5 4-2.5-4zM132 16l2.5 4-2.5 4-2.5-4z"
+            />
+            <path
+              d="m99 9 6 6m10 0 6-6M99 31l6-6m10 0 6 6"
+              stroke="currentColor"
+              stroke-width="1.2"
+            />
+          </svg>
+        </div>
+        <h1>Шар желаний</h1>
+        <p id="hint" aria-live="polite">Потряси шар и открой пожелание</p>
+      </header>
+      <div class="stage">
+        <div class="aura"></div>
+        <div class="globe" data-testid="globe">
+          <button
+            type="button"
+            class="glass"
+            aria-label="Встряхнуть снежный шар"
+            aria-describedby="hint"
+          >
+            <img
+              src="/globe.webp"
+              draggable="false"
+              alt="Заснеженная улочка с ёлкой, тёплыми окнами и фонарями в стеклянном шаре"
+            />
+            <canvas class="snow" aria-hidden="true"></canvas>
+          </button>
+          <div class="mist" data-testid="mist" hidden></div>
+          <button
+            class="wish"
+            type="button"
+            data-testid="wish"
+            aria-live="polite"
+            hidden
+          ></button>
+        </div>
+        <canvas
+          class="fireworks"
+          data-testid="fireworks"
+          aria-hidden="true"
+          hidden
+        ></canvas>
+      </div>
+      <div class="gesture" aria-hidden="true">
+        <svg viewBox="0 0 152 46">
+          <path
+            class="trail"
+            d="M48 23Q30 28 8 22m8-5-8 5 5 8m91-7q18 5 40-1m-8-5 8 5-5 8"
+          />
+          <g class="hand">
+            <path
+              d="M68 37 59 23q-2-3 1-4.5 2-1 5 2l3.5 3.5V8.5a3.3 3.3 0 0 1 6.6 0V21v-7a3.3 3.3 0 0 1 6.6 0v8-5a3.2 3.2 0 0 1 6.4 0v6-3a3.1 3.1 0 0 1 6.2 0v7c0 8-5 10-5 14H71z"
+            />
+          </g>
+        </svg>
+      </div>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
